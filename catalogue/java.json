@@ -1,0 +1,532 @@
+[
+  {
+    "topic": {
+      "id": "java-rises",
+      "name": "Java · Count uphill steps",
+      "lang": "Java",
+      "symbol": "J",
+      "tag": "PRACTICE",
+      "desc": "Count adjacent pairs whose second number is larger than the first.",
+      "color": "purple"
+    },
+    "lesson": {
+      "intro": "Count adjacent pairs whose second number is larger than the first.",
+      "sections": [
+        {
+          "title": "Approach",
+          "text": "Compare neighbors from index one onward."
+        },
+        {
+          "title": "Trace this input",
+          "text": "[4, 1, 4, -2, 0] → 2"
+        }
+      ],
+      "link": "https://dev.java/learn/"
+    },
+    "support": {
+      "revision": "Compare neighbors from index one onward.",
+      "hints": [
+        "Compare neighbors from index one onward.",
+        "count = 0; for each adjacent pair: add one if right > left; return count",
+        "class Solution {\n    static int solve(int[] values) {\n        int count = 0; for (int i=1; i<values.length; i++) if (values[i]>values[i-1]) count++; return count;\n    }\n}\n"
+      ]
+    },
+    "task": {
+      "title": "Count uphill steps",
+      "text": "Count adjacent pairs whose second number is larger than the first. Implement Solution.solve(int[] values). Inputs contain up to 1000 integers between -1000 and 1000.",
+      "signature": "class Solution {\n    static int solve(int[] values) {\n        throw new UnsupportedOperationException();\n    }\n}\n",
+      "example": "[4, 1, 4, -2, 0] → 2",
+      "tests": [
+        {
+          "input": [],
+          "expected": 0
+        },
+        {
+          "input": [
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            -5,
+            -1,
+            -3
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 3
+        },
+        {
+          "input": [
+            4,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "expected": 2
+        },
+        {
+          "input": [
+            6,
+            -3,
+            3,
+            -6
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "expected": 2
+        }
+      ],
+      "language": "java"
+    }
+  },
+  {
+    "topic": {
+      "id": "java-balance",
+      "name": "Java · Balanced split points",
+      "lang": "Java",
+      "symbol": "J",
+      "tag": "PRACTICE",
+      "desc": "Count splits into two nonempty contiguous parts with equal sums.",
+      "color": "purple"
+    },
+    "lesson": {
+      "intro": "Count splits into two nonempty contiguous parts with equal sums.",
+      "sections": [
+        {
+          "title": "Approach",
+          "text": "Track the total and a running left sum. Stop before the final element."
+        },
+        {
+          "title": "Trace this input",
+          "text": "[4, 1, 4, -2, 0] → 0"
+        }
+      ],
+      "link": "https://dev.java/learn/"
+    },
+    "support": {
+      "revision": "Track the total and a running left sum. Stop before the final element.",
+      "hints": [
+        "Track the total and a running left sum. Stop before the final element.",
+        "sum all values; advance left sum; count positions where 2 * left equals total",
+        "class Solution {\n    static int solve(int[] values) {\n        int total=0, left=0, count=0; for(int x:values) total+=x; for(int i=0;i+1<values.length;i++){left+=values[i]; if(2*left==total) count++;} return count;\n    }\n}\n"
+      ]
+    },
+    "task": {
+      "title": "Balanced split points",
+      "text": "Count splits into two nonempty contiguous parts with equal sums. Implement Solution.solve(int[] values). Inputs contain up to 1000 integers between -1000 and 1000.",
+      "signature": "class Solution {\n    static int solve(int[] values) {\n        throw new UnsupportedOperationException();\n    }\n}\n",
+      "example": "[4, 1, 4, -2, 0] → 0",
+      "tests": [
+        {
+          "input": [],
+          "expected": 0
+        },
+        {
+          "input": [
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            -5,
+            -1,
+            -3
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": 2
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            4,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            6,
+            -3,
+            3,
+            -6
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "expected": 1
+        }
+      ],
+      "language": "java"
+    }
+  },
+  {
+    "topic": {
+      "id": "java-streak",
+      "name": "Java · Longest positive streak",
+      "lang": "Java",
+      "symbol": "J",
+      "tag": "PRACTICE",
+      "desc": "Return the longest run of consecutive positive values.",
+      "color": "purple"
+    },
+    "lesson": {
+      "intro": "Return the longest run of consecutive positive values.",
+      "sections": [
+        {
+          "title": "Approach",
+          "text": "Reset the current streak at zero or a negative number."
+        },
+        {
+          "title": "Trace this input",
+          "text": "[4, 1, 4, -2, 0] → 3"
+        }
+      ],
+      "link": "https://dev.java/learn/"
+    },
+    "support": {
+      "revision": "Reset the current streak at zero or a negative number.",
+      "hints": [
+        "Reset the current streak at zero or a negative number.",
+        "for each x: extend or reset current; update longest; return longest",
+        "class Solution {\n    static int solve(int[] values) {\n        int run=0, best=0; for(int x:values){run=x>0?run+1:0; best=Math.max(best,run);} return best;\n    }\n}\n"
+      ]
+    },
+    "task": {
+      "title": "Longest positive streak",
+      "text": "Return the longest run of consecutive positive values. Implement Solution.solve(int[] values). Inputs contain up to 1000 integers between -1000 and 1000.",
+      "signature": "class Solution {\n    static int solve(int[] values) {\n        throw new UnsupportedOperationException();\n    }\n}\n",
+      "example": "[4, 1, 4, -2, 0] → 3",
+      "tests": [
+        {
+          "input": [],
+          "expected": 0
+        },
+        {
+          "input": [
+            4
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            -5,
+            -1,
+            -3
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 4
+        },
+        {
+          "input": [
+            4,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "expected": 3
+        },
+        {
+          "input": [
+            6,
+            -3,
+            3,
+            -6
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "expected": 5
+        }
+      ],
+      "language": "java"
+    }
+  },
+  {
+    "topic": {
+      "id": "java-pairs",
+      "name": "Java · Equal-value pairs",
+      "lang": "Java",
+      "symbol": "J",
+      "tag": "PRACTICE",
+      "desc": "Count index pairs i < j with equal values.",
+      "color": "purple"
+    },
+    "lesson": {
+      "intro": "Count index pairs i < j with equal values.",
+      "sections": [
+        {
+          "title": "Approach",
+          "text": "Each earlier occurrence adds one pair with the current occurrence."
+        },
+        {
+          "title": "Trace this input",
+          "text": "[4, 1, 4, -2, 0] → 1"
+        }
+      ],
+      "link": "https://dev.java/learn/"
+    },
+    "support": {
+      "revision": "Each earlier occurrence adds one pair with the current occurrence.",
+      "hints": [
+        "Each earlier occurrence adds one pair with the current occurrence.",
+        "look up previous count; add it to pairs; increment count",
+        "class Solution {\n    static int solve(int[] values) {\n        var seen=new java.util.HashMap<Integer,Integer>(); int pairs=0; for(int x:values){int n=seen.getOrDefault(x,0); pairs+=n; seen.put(x,n+1);} return pairs;\n    }\n}\n"
+      ]
+    },
+    "task": {
+      "title": "Equal-value pairs",
+      "text": "Count index pairs i < j with equal values. Implement Solution.solve(int[] values). Inputs contain up to 1000 integers between -1000 and 1000.",
+      "signature": "class Solution {\n    static int solve(int[] values) {\n        throw new UnsupportedOperationException();\n    }\n}\n",
+      "example": "[4, 1, 4, -2, 0] → 1",
+      "tests": [
+        {
+          "input": [],
+          "expected": 0
+        },
+        {
+          "input": [
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            -5,
+            -1,
+            -3
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": 3
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            4,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            6,
+            -3,
+            3,
+            -6
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "expected": 2
+        }
+      ],
+      "language": "java"
+    }
+  },
+  {
+    "topic": {
+      "id": "java-peak",
+      "name": "Java · Maximum prefix sum",
+      "lang": "Java",
+      "symbol": "J",
+      "tag": "PRACTICE",
+      "desc": "Return the largest sum among all prefixes, including the empty prefix.",
+      "color": "purple"
+    },
+    "lesson": {
+      "intro": "Return the largest sum among all prefixes, including the empty prefix.",
+      "sections": [
+        {
+          "title": "Approach",
+          "text": "Start the best sum at zero for the empty prefix."
+        },
+        {
+          "title": "Trace this input",
+          "text": "[4, 1, 4, -2, 0] → 9"
+        }
+      ],
+      "link": "https://dev.java/learn/"
+    },
+    "support": {
+      "revision": "Start the best sum at zero for the empty prefix.",
+      "hints": [
+        "Start the best sum at zero for the empty prefix.",
+        "add each x to sum; update best; return best",
+        "class Solution {\n    static int solve(int[] values) {\n        int sum=0,best=0; for(int x:values){sum+=x; best=Math.max(sum,best);} return best;\n    }\n}\n"
+      ]
+    },
+    "task": {
+      "title": "Maximum prefix sum",
+      "text": "Return the largest sum among all prefixes, including the empty prefix. Implement Solution.solve(int[] values). Inputs contain up to 1000 integers between -1000 and 1000.",
+      "signature": "class Solution {\n    static int solve(int[] values) {\n        throw new UnsupportedOperationException();\n    }\n}\n",
+      "example": "[4, 1, 4, -2, 0] → 9",
+      "tests": [
+        {
+          "input": [],
+          "expected": 0
+        },
+        {
+          "input": [
+            4
+          ],
+          "expected": 4
+        },
+        {
+          "input": [
+            -5,
+            -1,
+            -3
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 10
+        },
+        {
+          "input": [
+            4,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "expected": 9
+        },
+        {
+          "input": [
+            6,
+            -3,
+            3,
+            -6
+          ],
+          "expected": 6
+        },
+        {
+          "input": [
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "expected": 14
+        }
+      ],
+      "language": "java"
+    }
+  }
+]

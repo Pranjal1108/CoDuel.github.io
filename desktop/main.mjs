@@ -36,7 +36,7 @@ async function start(){
  await win.loadURL(origin);
 }
 function openDocumentation(url){
- try{const u=new URL(url);if(u.protocol==='https:' && ['developer.mozilla.org','docs.python.org','docs.pydantic.dev','fastapi.tiangolo.com','code.visualstudio.com','nodejs.org'].includes(u.hostname))shell.openExternal(u.href);}catch{}
+ try{const u=new URL(url);if(u.protocol==='https:' && ['developer.mozilla.org','dev.java','sqlite.org','docs.python.org','docs.pydantic.dev','fastapi.tiangolo.com','code.visualstudio.com','nodejs.org'].includes(u.hostname))shell.openExternal(u.href);}catch{}
 }
 function startBackend(){return new Promise((resolve,reject)=>{
  backend=spawn(process.env.CODEDUEL_NODE_PATH||'node',[path.join(root,'scripts/local.mjs')],{cwd:root,windowsHide:true,env:{...process.env,CODEDUEL_PORT:'0',CODEDUEL_BIND:'127.0.0.1',CODEDUEL_PUBLIC_ORIGIN:'',CODEDUEL_DATA_DIR:path.join(app.getPath('userData'),'data')}});

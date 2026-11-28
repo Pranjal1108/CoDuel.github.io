@@ -76,3 +76,10 @@ On the same trusted Wi-Fi, find the coordinator's Wi-Fi IPv4 address with ipconf
     npm run desktop
 
 Allow the coordinator through Windows Firewall on your private network if prompted. Both players need a copy of the app and its VS Code extension. Create a room on one computer and type its eight-character code into the other. The invite URL points at a local desktop window, so share the code. Keep the coordinator running for the match. HTTP mode is intended for trusted networks or an encrypted private VPN connecting the two computers. Use the VPN address instead of the Wi-Fi address for friends on different networks. Keep this development coordinator off the public internet.
+
+
+## Challenge catalogue
+
+Choose one of 20 challenges across JavaScript, Python, Java and SQL in either room mode. Java solutions use a JDK 17 or newer (JAVA_HOME or PATH). SQL solutions run against an in-memory SQLite database using Node.js 24 or newer. Both use the same VS Code run and submission commands as the other languages.
+
+Edit the appropriate language file in `catalogue/` to change a question, lesson, hint or test. Keep existing topic IDs stable because saved profiles and rooms reference them. Run `npm run build` to regenerate the browser catalogue, companion tasks, Worker and VSIX. Reinstall the rebuilt VSIX for new challenges. Room and player records continue to use SQLite locally and D1 online.

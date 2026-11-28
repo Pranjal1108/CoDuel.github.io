@@ -1,0 +1,532 @@
+[
+  {
+    "topic": {
+      "id": "sql-distinct",
+      "name": "SQL · Count distinct readings",
+      "lang": "SQL",
+      "symbol": "SQL",
+      "tag": "PRACTICE",
+      "desc": "Return the number of distinct values.",
+      "color": "teal"
+    },
+    "lesson": {
+      "intro": "Return the number of distinct values.",
+      "sections": [
+        {
+          "title": "Approach",
+          "text": "COUNT(DISTINCT ...) counts each value once."
+        },
+        {
+          "title": "Trace this input",
+          "text": "[4, 1, 4, -2, 0] → 4"
+        }
+      ],
+      "link": "https://sqlite.org/lang_select.html"
+    },
+    "support": {
+      "revision": "COUNT(DISTINCT ...) counts each value once.",
+      "hints": [
+        "COUNT(DISTINCT ...) counts each value once.",
+        "select count of distinct values",
+        "SELECT COUNT(DISTINCT value) FROM readings;"
+      ]
+    },
+    "task": {
+      "title": "Count distinct readings",
+      "text": "Return the number of distinct values. Write one SQLite query against readings(value INTEGER NOT NULL). Return one row with one column.",
+      "signature": "-- Return one row with one column.\nSELECT NULL FROM readings LIMIT 1;\n",
+      "example": "[4, 1, 4, -2, 0] → 4",
+      "tests": [
+        {
+          "input": [],
+          "expected": 0
+        },
+        {
+          "input": [
+            4
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            -5,
+            -1,
+            -3
+          ],
+          "expected": 3
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 4
+        },
+        {
+          "input": [
+            4,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "expected": 4
+        },
+        {
+          "input": [
+            6,
+            -3,
+            3,
+            -6
+          ],
+          "expected": 4
+        },
+        {
+          "input": [
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "expected": 3
+        }
+      ],
+      "language": "sql"
+    }
+  },
+  {
+    "topic": {
+      "id": "sql-sum",
+      "name": "SQL · Sum positive readings",
+      "lang": "SQL",
+      "symbol": "SQL",
+      "tag": "PRACTICE",
+      "desc": "Return the sum of values above zero, or zero if none qualify.",
+      "color": "teal"
+    },
+    "lesson": {
+      "intro": "Return the sum of values above zero, or zero if none qualify.",
+      "sections": [
+        {
+          "title": "Approach",
+          "text": "WHERE filters rows before aggregation. COALESCE supplies the empty result."
+        },
+        {
+          "title": "Trace this input",
+          "text": "[4, 1, 4, -2, 0] → 9"
+        }
+      ],
+      "link": "https://sqlite.org/lang_select.html"
+    },
+    "support": {
+      "revision": "WHERE filters rows before aggregation. COALESCE supplies the empty result.",
+      "hints": [
+        "WHERE filters rows before aggregation. COALESCE supplies the empty result.",
+        "filter value > 0; sum; default to zero",
+        "SELECT COALESCE(SUM(value), 0) FROM readings WHERE value > 0;"
+      ]
+    },
+    "task": {
+      "title": "Sum positive readings",
+      "text": "Return the sum of values above zero, or zero if none qualify. Write one SQLite query against readings(value INTEGER NOT NULL). Return one row with one column.",
+      "signature": "-- Return one row with one column.\nSELECT NULL FROM readings LIMIT 1;\n",
+      "example": "[4, 1, 4, -2, 0] → 9",
+      "tests": [
+        {
+          "input": [],
+          "expected": 0
+        },
+        {
+          "input": [
+            4
+          ],
+          "expected": 4
+        },
+        {
+          "input": [
+            -5,
+            -1,
+            -3
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 10
+        },
+        {
+          "input": [
+            4,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "expected": 9
+        },
+        {
+          "input": [
+            6,
+            -3,
+            3,
+            -6
+          ],
+          "expected": 9
+        },
+        {
+          "input": [
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "expected": 14
+        }
+      ],
+      "language": "sql"
+    }
+  },
+  {
+    "topic": {
+      "id": "sql-repeat",
+      "name": "SQL · Repeated reading groups",
+      "lang": "SQL",
+      "symbol": "SQL",
+      "tag": "PRACTICE",
+      "desc": "Return the number of different values that occur at least twice.",
+      "color": "teal"
+    },
+    "lesson": {
+      "intro": "Return the number of different values that occur at least twice.",
+      "sections": [
+        {
+          "title": "Approach",
+          "text": "HAVING filters groups after counting their members."
+        },
+        {
+          "title": "Trace this input",
+          "text": "[4, 1, 4, -2, 0] → 1"
+        }
+      ],
+      "link": "https://sqlite.org/lang_select.html"
+    },
+    "support": {
+      "revision": "HAVING filters groups after counting their members.",
+      "hints": [
+        "HAVING filters groups after counting their members.",
+        "group by value; keep counts >= 2; count groups",
+        "SELECT COUNT(*) FROM (SELECT value FROM readings GROUP BY value HAVING COUNT(*) >= 2);"
+      ]
+    },
+    "task": {
+      "title": "Repeated reading groups",
+      "text": "Return the number of different values that occur at least twice. Write one SQLite query against readings(value INTEGER NOT NULL). Return one row with one column.",
+      "signature": "-- Return one row with one column.\nSELECT NULL FROM readings LIMIT 1;\n",
+      "example": "[4, 1, 4, -2, 0] → 1",
+      "tests": [
+        {
+          "input": [],
+          "expected": 0
+        },
+        {
+          "input": [
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            -5,
+            -1,
+            -3
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            4,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            6,
+            -3,
+            3,
+            -6
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "expected": 2
+        }
+      ],
+      "language": "sql"
+    }
+  },
+  {
+    "topic": {
+      "id": "sql-above",
+      "name": "SQL · Readings above average",
+      "lang": "SQL",
+      "symbol": "SQL",
+      "tag": "PRACTICE",
+      "desc": "Count rows with a value strictly above the mean of all rows.",
+      "color": "teal"
+    },
+    "lesson": {
+      "intro": "Count rows with a value strictly above the mean of all rows.",
+      "sections": [
+        {
+          "title": "Approach",
+          "text": "Use a scalar subquery to compute the mean over the complete table."
+        },
+        {
+          "title": "Trace this input",
+          "text": "[4, 1, 4, -2, 0] → 2"
+        }
+      ],
+      "link": "https://sqlite.org/lang_select.html"
+    },
+    "support": {
+      "revision": "Use a scalar subquery to compute the mean over the complete table.",
+      "hints": [
+        "Use a scalar subquery to compute the mean over the complete table.",
+        "compute average; filter above average; count rows",
+        "SELECT COUNT(*) FROM readings WHERE value > (SELECT AVG(value) FROM readings);"
+      ]
+    },
+    "task": {
+      "title": "Readings above average",
+      "text": "Count rows with a value strictly above the mean of all rows. Write one SQLite query against readings(value INTEGER NOT NULL). Return one row with one column.",
+      "signature": "-- Return one row with one column.\nSELECT NULL FROM readings LIMIT 1;\n",
+      "example": "[4, 1, 4, -2, 0] → 2",
+      "tests": [
+        {
+          "input": [],
+          "expected": 0
+        },
+        {
+          "input": [
+            4
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            -5,
+            -1,
+            -3
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 2
+        },
+        {
+          "input": [
+            4,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "expected": 2
+        },
+        {
+          "input": [
+            6,
+            -3,
+            3,
+            -6
+          ],
+          "expected": 2
+        },
+        {
+          "input": [
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "expected": 3
+        }
+      ],
+      "language": "sql"
+    }
+  },
+  {
+    "topic": {
+      "id": "sql-second",
+      "name": "SQL · Second distinct maximum",
+      "lang": "SQL",
+      "symbol": "SQL",
+      "tag": "PRACTICE",
+      "desc": "Return the second largest distinct value, or NULL when it does not exist.",
+      "color": "teal"
+    },
+    "lesson": {
+      "intro": "Return the second largest distinct value, or NULL when it does not exist.",
+      "sections": [
+        {
+          "title": "Approach",
+          "text": "Exclude the largest value before taking another maximum."
+        },
+        {
+          "title": "Trace this input",
+          "text": "[4, 1, 4, -2, 0] → 1"
+        }
+      ],
+      "link": "https://sqlite.org/lang_select.html"
+    },
+    "support": {
+      "revision": "Exclude the largest value before taking another maximum.",
+      "hints": [
+        "Exclude the largest value before taking another maximum.",
+        "find maximum; keep smaller rows; take maximum again",
+        "SELECT MAX(value) FROM readings WHERE value < (SELECT MAX(value) FROM readings);"
+      ]
+    },
+    "task": {
+      "title": "Second distinct maximum",
+      "text": "Return the second largest distinct value, or NULL when it does not exist. Write one SQLite query against readings(value INTEGER NOT NULL). Return one row with one column.",
+      "signature": "-- Return one row with one column.\nSELECT NULL FROM readings LIMIT 1;\n",
+      "example": "[4, 1, 4, -2, 0] → 1",
+      "tests": [
+        {
+          "input": [],
+          "expected": null
+        },
+        {
+          "input": [
+            4
+          ],
+          "expected": null
+        },
+        {
+          "input": [
+            -5,
+            -1,
+            -3
+          ],
+          "expected": -3
+        },
+        {
+          "input": [
+            0,
+            0,
+            0
+          ],
+          "expected": null
+        },
+        {
+          "input": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "expected": 3
+        },
+        {
+          "input": [
+            4,
+            1,
+            4,
+            -2,
+            0
+          ],
+          "expected": 1
+        },
+        {
+          "input": [
+            6,
+            -3,
+            3,
+            -6
+          ],
+          "expected": 3
+        },
+        {
+          "input": [
+            2,
+            2,
+            3,
+            3,
+            4
+          ],
+          "expected": 3
+        }
+      ],
+      "language": "sql"
+    }
+  }
+]

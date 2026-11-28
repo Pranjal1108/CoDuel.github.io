@@ -2,9 +2,8 @@ import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 // Build from the project root, including when launched by the desktop package.
 process.chdir(fileURLToPath(new URL('../',import.meta.url)));
-import {topics,challenge} from '../src/content.js';
-const tasks=Object.fromEntries(topics.map(t=>t.id).map(t=>[t,challenge(t)]));
-fs.writeFileSync('extension/tasks.json',JSON.stringify(tasks,null,2));
+import { buildCatalogue } from './catalogue.mjs';
+buildCatalogue();
 function crc32(b){let c=0xffffffff;for(const v of b){c^=v;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (c^0xffffffff)>>>0}
 function zip(files){const chunks=[],central=[];let offset=0;for(const [name,data] of files){const n=Buffer.from(name),d=Buffer.isBuffer(data)?data:Buffer.from(data),crc=crc32(d),h=Buffer.alloc(30);h.writeUInt32LE(0x04034b50);h.writeUInt16LE(20,4);h.writeUInt32LE(crc,14);h.writeUInt32LE(d.length,18);h.writeUInt32LE(d.length,22);h.writeUInt16LE(n.length,26);chunks.push(h,n,d);const c=Buffer.alloc(46);c.writeUInt32LE(0x02014b50);c.writeUInt16LE(20,4);c.writeUInt16LE(20,6);c.writeUInt32LE(crc,16);c.writeUInt32LE(d.length,20);c.writeUInt32LE(d.length,24);c.writeUInt16LE(n.length,28);c.writeUInt32LE(offset,42);central.push(c,n);offset+=h.length+n.length+d.length}const cd=Buffer.concat(central),end=Buffer.alloc(22);end.writeUInt32LE(0x06054b50);end.writeUInt16LE(files.length,8);end.writeUInt16LE(files.length,10);end.writeUInt32LE(cd.length,12);end.writeUInt32LE(offset,16);return Buffer.concat([...chunks,cd,end])}
 const types='<?xml version="1.0" encoding="utf-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="json" ContentType="application/json"/><Default Extension="cjs" ContentType="application/javascript"/><Default Extension="py" ContentType="text/plain"/><Default Extension="md" ContentType="text/markdown"/><Default Extension="vsixmanifest" ContentType="text/xml"/></Types>';

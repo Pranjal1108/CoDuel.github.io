@@ -1,0 +1,229 @@
+[
+  {
+    "topic": {
+      "id": "arrays",
+      "name": "Arrays & hash maps",
+      "lang": "JavaScript",
+      "symbol": "[ ]",
+      "tag": "FOUNDATIONS",
+      "desc": "Turn repeated work into a single pass.",
+      "color": "purple"
+    },
+    "lesson": {
+      "intro": "Build a mental model before you build a solution. These are all the tools you need for this track.",
+      "sections": [
+        {
+          "title": "A single pass",
+          "text": "Visit each item once to keep traversal linear in the number of inputs. A loop inside another loop can grow quadratically when both depend on input size.",
+          "code": "for (const value of values) {\n  // Process this value once.\n}"
+        },
+        {
+          "title": "Remember what you have seen",
+          "text": "A Set stores unique values. In typical JavaScript implementations, has() and add() have expected constant-time cost. Storing up to n distinct values takes O(n) extra space.",
+          "code": "const seen = new Set();\nseen.add(12);\nseen.has(12); // true"
+        },
+        {
+          "title": "Explain the trade-off",
+          "text": "A nested search may save auxiliary space but repeat work. A Set spends memory to avoid repeated searches. Describe both time complexity and extra space; do not count the input array as extra space."
+        },
+        {
+          "title": "Trace a duplicate by hand",
+          "text": "For [8, 3, 3, 8], the second 3 arrives before the second 8. The order of those second visits determines the answer."
+        },
+        {
+          "title": "Check your understanding",
+          "text": "What should [0, 7, 0] return? Zero. Testing a value for truthiness would miss it."
+        }
+      ],
+      "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set"
+    },
+    "support": {
+      "revision": "Check membership before insertion. Zero is a valid duplicate. Empty and all-unique inputs return null.",
+      "hints": [
+        "Scan left to right. Return the first value already in your set. Otherwise remember it. Return null if you reach the end.",
+        "seen ← empty set\nfor value in values:\n    if value in seen: return value\n    add value to seen\nreturn null",
+        "function solve(values) {\n  const seen = new Set();\n  for (const value of values) {\n    if (seen.has(value)) return value;\n    seen.add(value);\n  }\n  return null;\n}\nmodule.exports = solve;"
+      ]
+    },
+    "task": {
+      "title": "Find the first duplicate",
+      "text": "Write solve(values). Return the first number whose second occurrence is encountered when scanning left to right. Return null if all numbers are unique. Integers may be negative or zero. Maximum length: 100,000.",
+      "signature": "function solve(values) {\n  // Your solution here\n}\n",
+      "example": "[4, 2, 4, 2] → 4",
+      "tests": [
+        {
+          "input": [
+            4,
+            2,
+            4,
+            2
+          ],
+          "expected": 4
+        },
+        {
+          "input": [],
+          "expected": null
+        },
+        {
+          "input": [
+            1,
+            2,
+            3
+          ],
+          "expected": null
+        },
+        {
+          "input": [
+            0,
+            0
+          ],
+          "expected": 0
+        },
+        {
+          "input": [
+            -1,
+            2,
+            -1
+          ],
+          "expected": -1
+        },
+        {
+          "input": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "expected": 2
+        },
+        {
+          "input": [
+            7
+          ],
+          "expected": null
+        },
+        {
+          "input": [
+            5,
+            5,
+            5
+          ],
+          "expected": 5
+        }
+      ]
+    },
+    "alternateTitle": "First repeated number"
+  },
+  {
+    "topic": {
+      "id": "strings",
+      "name": "Strings & frequency",
+      "lang": "JavaScript",
+      "symbol": "Aa",
+      "tag": "PROBLEM SOLVING",
+      "desc": "Find patterns. Count what matters.",
+      "color": "green"
+    },
+    "lesson": {
+      "intro": "Learn how frequency tables let you compare strings without repeatedly scanning them.",
+      "sections": [
+        {
+          "title": "Iterate over a string",
+          "text": "The challenges use lowercase English letters only. For...of visits each character. Empty strings are valid input.",
+          "code": "for (const char of text) {\n  // Inspect one character.\n}"
+        },
+        {
+          "title": "Count with a Map",
+          "text": "Use a character as the key and its frequency as the value. Missing entries start at zero.",
+          "code": "const counts = new Map();\ncounts.set(char, (counts.get(char) ?? 0) + 1);"
+        },
+        {
+          "title": "Count, then compare",
+          "text": "Two strings have the same letter frequencies when each character occurs equally often. Sorting is another approach, usually O(n log n). With a fixed 26-letter alphabet, a frequency table has O(1) auxiliary space."
+        },
+        {
+          "title": "Spot the misleading match",
+          "text": "Both aab and abb contain a and b. A set loses the repeated letters, so membership alone gives the wrong answer."
+        },
+        {
+          "title": "Check your understanding",
+          "text": "Would listen and silent match? Yes. Reordering preserves every frequency. Adding one extra letter breaks the match."
+        }
+      ],
+      "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map"
+    },
+    "support": {
+      "revision": "Compare counts, including repeated letters. Two empty strings match. A fixed 26-letter alphabet bounds the table size.",
+      "hints": [
+        "Reject different lengths. Count each letter in the first word. Spend one count for each letter in the second. Reject a missing count, otherwise accept.",
+        "if lengths differ: return false\ncount letters in first word\nfor letter in second word:\n    if count[letter] is zero or missing: return false\n    decrement count[letter]\nreturn true",
+        "function solve([a, b]) {\n  if (a.length !== b.length) return false;\n  const counts = new Map();\n  for (const c of a) counts.set(c, (counts.get(c) ?? 0) + 1);\n  for (const c of b) {\n    if (!counts.get(c)) return false;\n    counts.set(c, counts.get(c) - 1);\n  }\n  return true;\n}\nmodule.exports = solve;"
+      ]
+    },
+    "task": {
+      "title": "Anagram check",
+      "text": "Write solve([a, b]). Return true if both strings contain exactly the same letters with the same frequencies; otherwise false. Inputs contain only lowercase a–z and may be empty. Maximum combined length: 100,000.",
+      "signature": "function solve([a, b]) {\n  // Your solution here\n}\n",
+      "example": "[\"listen\", \"silent\"] → true",
+      "tests": [
+        {
+          "input": [
+            "listen",
+            "silent"
+          ],
+          "expected": true
+        },
+        {
+          "input": [
+            "a",
+            "b"
+          ],
+          "expected": false
+        },
+        {
+          "input": [
+            "",
+            ""
+          ],
+          "expected": true
+        },
+        {
+          "input": [
+            "aab",
+            "abb"
+          ],
+          "expected": false
+        },
+        {
+          "input": [
+            "abc",
+            "ab"
+          ],
+          "expected": false
+        },
+        {
+          "input": [
+            "aaaa",
+            "aaaa"
+          ],
+          "expected": true
+        },
+        {
+          "input": [
+            "abca",
+            "caba"
+          ],
+          "expected": true
+        },
+        {
+          "input": [
+            "x",
+            ""
+          ],
+          "expected": false
+        }
+      ]
+    },
+    "alternateTitle": "Same letters, different order"
+  }
+]
