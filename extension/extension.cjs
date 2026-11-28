@@ -1,7 +1,7 @@
 const vscode=require('vscode'),fs=require('node:fs/promises'),path=require('node:path'),os=require('node:os'),cp=require('node:child_process');
 const tasks=require('./tasks.json');
 const {bridgeRequest,validBridge}=require('./bridge-client.cjs');
-const allowedOrigin=o=>o==='https://pranjal1108.github.io/CodeDuel'||/^http:\/\/127\.0\.0\.1:([1-9]\d{0,4})$/.test(o)&&Number(o.split(':').at(-1))<=65535;
+const allowedOrigin=o=>o==='https://codeduel.pranjal1108.workers.dev'||o==='https://pranjal1108.github.io/CodeDuel'||/^http:\/\/127\.0\.0\.1:([1-9]\d{0,4})$/.test(o)&&Number(o.split(':').at(-1))<=65535;
 function activate(context){
  const output=vscode.window.createOutputChannel('CodeDuel');context.subscriptions.push(output);
  let running=false;
@@ -36,7 +36,7 @@ function activate(context){
  const resultPath=path.join(temp,'result.json');
  const exe=c.topic==='fastapi'?path.join(root,'.venv',process.platform==='win32'?'Scripts/python.exe':'bin/python'):vscode.workspace.getConfiguration('codeduel').get(c.topic.startsWith('py-')?'pythonPath':'nodePath');
  const runner=path.join(context.extensionPath,c.topic==='fastapi'?'runner.py':c.topic.startsWith('py-')?'standard.py':'runner.cjs');
- await spawn(exe,[runner,path.join(temp,filename),c.topic,resultPath],root);
+ await spawn(exe,[runner,path.join(temp,filename),c.topic,resultPath,c.room],root);
  const data=JSON.parse(await fs.readFile(resultPath,'utf8'));const report={version:1,room:c.room,topic:c.topic,passed:data.passed,runtime:data.runtime,source};
  await fs.writeFile(path.join(root,'duel-result.json'),JSON.stringify(report,null,2));
  output.appendLine('\n'+data.passed+'/'+(c.topic==='fastapi'?5:8)+' tests passed. '+data.runtime.toFixed(2)+' ms locally.');output.appendLine('Report: duel-result.json');

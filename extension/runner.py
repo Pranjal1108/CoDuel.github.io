@@ -1,5 +1,9 @@
 import sys, json, os, time, importlib.util
-file, topic, out = sys.argv[1:]
+file, topic, out = sys.argv[1:4]
+import random
+rng = random.Random(sys.argv[4] if len(sys.argv) > 4 else "PRACTICE")
+port1, port2 = rng.sample(range(1024, 65536), 2)
+app_name = f"Duel {rng.randrange(1000000)}"
 for key in ("APP_NAME", "PORT", "DEBUG"):
     os.environ.pop(key, None)
 spec = importlib.util.spec_from_file_location("solution", file)
@@ -7,10 +11,10 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 cases = [
  ({}, {"app_name": "Duel API", "port": 8000, "debug": False}),
- ({"PORT": "9000"}, {"app_name": "Duel API", "port": 9000, "debug": False}),
- ({"APP_NAME": "Friendly duel", "DEBUG": "true"}, {"app_name": "Friendly duel", "port": 8000, "debug": True}),
- ({"DEBUG": "false", "PORT": "1234"}, {"app_name": "Duel API", "port": 1234, "debug": False}),
- ({"PORT": "not-a-number"}, None)
+ ({"PORT": str(port1)}, {"app_name": "Duel API", "port": port1, "debug": False}),
+ ({"APP_NAME": app_name, "DEBUG": "true"}, {"app_name": app_name, "port": 8000, "debug": True}),
+ ({"DEBUG": "false", "PORT": str(port2)}, {"app_name": "Duel API", "port": port2, "debug": False}),
+ ({"PORT": "invalid-" + str(port1)}, None)
 ]
 from pydantic import ValidationError
 passed = 0

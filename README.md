@@ -1,6 +1,6 @@
 # CodeDuel desktop preview
 
-A casual 1v1 coding app with its own desktop interface. CodeDuel handles rooms, study guides, timers and results; the VS Code companion handles editing and local test execution. Both players receive the same task. Final submissions are explicit and immutable.
+A casual 1v1 coding app with its own desktop interface. CodeDuel handles rooms, study guides, timers and results; the VS Code companion handles editing and local test execution. The host can start alone or wait for a friend to join. Starting locks the roster. A solo round finishes on submission or timeout. Both players in a duel receive the same task. Final submissions are explicit and immutable.
 
 ## Start the desktop app
 
@@ -59,7 +59,7 @@ On 25 November 2026, Electron installation was blocked by npm registry DNS resol
 - `src/`: shared interface, study content and room API.
 - `scripts/build.mjs`: builds the Worker and VSIX.
 
-Scoring compares correctness, declared time complexity, declared extra space, then server-recorded submission time. Local runtime is informational. Local tests and complexity declarations are trust-based; this is not ranked matchmaking. The bridge exposes only test requests and result delivery, not arbitrary terminal commands or workspace access. Challenge code still executes with the local user's permissions.
+Scoring compares correctness, declared time complexity, declared extra space, then server-recorded submission time. Local runtime is informational. The companion checks returned values with room-specific inputs as well as example cases. Both players get the same checks. Reinstall the rebuilt VSIX to use these checks. Local test reports and complexity declarations are trust-based; this is not ranked matchmaking. The bridge exposes only test requests and result delivery, not arbitrary terminal commands or workspace access. Challenge code still executes with the local user's permissions.
 
 ## Two computers in one room
 

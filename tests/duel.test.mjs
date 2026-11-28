@@ -17,7 +17,12 @@ for(const id of ['host','guest','third'])await call(id,{action:'profile',name:id
 const {data:{code}}=await call('host',{action:'create',mode:'normal',topic:'arrays',study:1,duration:10});
 assert.ok(code);
 assert.equal((await call('third',null,code)).status,403);
-assert.equal((await call('host',{action:'start',code})).status,400);
+const solo=(await call('host',{action:'create',mode:'normal',topic:'arrays',study:1,duration:10})).data.code;
+assert.equal((await call('host',{action:'start',code:solo})).status,200);
+assert.equal((await call('guest',{action:'join',code:solo})).status,409);
+db.prepare('UPDATE rooms SET starts=? WHERE code=?').run(Date.now()-5000,solo);
+assert.equal((await call('host',{action:'submit',code:solo,passed:8,timeRank:1,spaceRank:1,source:'test'})).status,200);
+assert.equal((await call('host',null,solo)).data.done,true);
 assert.equal((await call('guest',{action:'join',code})).status,200);
 assert.equal((await call('third',{action:'join',code})).status,409);
 assert.equal((await call('guest',{action:'start',code})).status,400);

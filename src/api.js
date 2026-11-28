@@ -28,7 +28,7 @@ export async function POST(req, env){
  }
  if(room.host!==id&&room.guest!==id)return json({error:'You are not a participant in this room.'},403);
  if(b.action==='start'){
- if(room.host!==id||!room.guest)return json({error:'The host can start when both players have joined.'},400);
+ if(room.host!==id)return json({error:'Only the host can start the round.'},400);
  await db.prepare('UPDATE rooms SET starts=? WHERE code=? AND starts IS NULL').bind(Date.now()+3000,code).run();return json({ok:true});
  }
  if(b.action==='submit'){
@@ -53,7 +53,7 @@ export async function GET(req, env){
  const r    =await db.prepare('SELECT * FROM rooms WHERE code=?').bind(code.toUpperCase()).first();
  if(!r||r.host!==id&&r.guest!==id)return json({error:'Join this room to view it.'},403);
  const c=JSON.parse(r.config),end=r.starts+(c.mode==='blind'?c.study*60000:0)+c.duration*60000;
- const done=!!(r.host_result&&r.guest_result)||!!r.starts&&Date.now()>end;
+ const done=!!(r.host_result&&(!r.guest||r.guest_result))||!!r.starts&&Date.now()>end;
  const result=(s    ,own        )=>{if(!s)return null;const parsed=JSON.parse(s);if(!done&&!own)delete parsed.source;return parsed;};
  return json({code:r.code,config:c,role:r.host===id?'host':'guest',hasGuest:!!r.guest,starts:r.starts,now:Date.now(),hostResult:result(r.host_result,r.host===id),guestResult:result(r.guest_result,r.guest===id),done});
  }catch{return json({error:'Unable to load room.'},500)}
